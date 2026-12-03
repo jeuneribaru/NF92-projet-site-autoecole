@@ -1,4 +1,4 @@
-body {
+body { /* styles généraux de la page, body */
     font-family: "Segoe UI", Arial, sans-serif;
     font-size: 15px;
     color: #333;
@@ -6,56 +6,52 @@ body {
     line-height: 23px; /* espacement entre lignes */
 }
 
-h1 {
+h1 { /* styles des titres h1 */
     color: #2c3e50;
     font-size: 23px;
     font-weight: 600; /* semi-gras */
 }
 
-h2 {
+h2 { /* styles des titres h2 */
     color: #34495e;
     font-size: 17px;
     font-weight: 500;
 }
 
-a {
-    color: #FFD500;
+a { /* styles des liens */
+    color: #2c3e50;
     text-decoration: none; /* retire le soulignement */
 }
 
-a:hover { /* au survol */
+a:hover { /* au survol des liens */
     text-decoration: underline;
-    color: #E6BF00;
+    color: #2c3e50;
 }
 
 /* styles des debug et des messages d'erreur (classes css) */
 
-.error {
+.error { /* styles des messages d'erreur */
     display: block;
     color: red;
     border: 1px solid red;
     padding: 5px;
 }
 
-.debug {
+.debug { /* styles des messages de debug */
     color: #aaa;
     font-size: 12px;
 }
 
 /* menu */
 
-.menuBody {
-    background-color: #f4f6f8;
-}
-
-.menuTitle {
+.menuTitle { /* styles du titre du menu */
     text-align: center;
     font-size: 20px;
     color: #2c3e50;
     border-bottom: 2px solid #d5dce4; /* trait de séparation */
 }
 
-.menuSubtitle {
+.menuSubtitle { /* styles du sous-titre du menu */
     font-size: 13px;
     font-weight: 600;
     color: #666;
@@ -63,11 +59,11 @@ a:hover { /* au survol */
     border-bottom: 1px solid #d5dce4; /* trait de séparation */
 }
 
-.menuHome {
+.menuHome { /* styles du menu d'accueil, on centre le texte du bouton */
     text-align: center;
 }
 
-.menuHome a {
+.menuHome a { /* styles du bouton d'accueil */
     display: block; /* prend toute la largeur */
     border-radius: 6px; /* coins arrondis */
     font-size: 14px;
@@ -75,16 +71,17 @@ a:hover { /* au survol */
     background-color: #FFD500;
 }
 
-.menuHome a:hover {
+.menuHome a:hover { /* styles du bouton d'accueil au survol */
     background-color: #E6BF00;
     text-decoration: none;
 }
 
-.menuBody ul {
+.menuBody ul { /* styles de la liste du menu, on veut juste enlever les puces */
     list-style: none; /* retire les puces */
 }
 
-.menuBody li a {
+.menuBody li a,
+li a {
     display: block;
     border-radius: 6px;
     color: #2c3e50;
@@ -92,27 +89,28 @@ a:hover { /* au survol */
     transition: background-color 0.15s; /* animation douce au survol */
 }
 
-.menuBody li a:hover {
+.menuBody li a:hover,
+li a:hover {
     background-color: #dce3ea;
     text-decoration: none;
 }
 
 /* accueil */
 
-.accueilBody {
+.accueilBody { /* styles du corps de la page d'accueil, on veut juste centrer le contenu */
     text-align: center;
 }
 
-.accueilTitle {
+.accueilTitle { /* styles du titre de la page d'accueil */
     font-size: 24px;
 }
 
-.accueilSubtitle {
+.accueilSubtitle {  /* styles du sous-titre de la page d'accueil */
     color: #666;
     font-size: 15px;
 }
 
-.accueilInfo {
+.accueilInfo { /* styles des messages d'information de la page d'accueil, ça va s'appliquer sur le quoteblock */
     text-align: left;
     background-color: #f4f6f8;
     border-left: 3px solid #FFD500; /* barre jaune sur le côté */
@@ -124,14 +122,13 @@ a:hover { /* au survol */
 
 /* forms */
 
-form {
-    max-width: 420px;
-    background-color: #f9fafb;
+form { /* styles des formulaires */
+    max-width: 500px; /* largeur maximale du formulaire, pour pas qu'il soit trop étiré */
     border: 1px solid #e0e4e8;
     border-radius: 8px;
 }
 
-label {
+label { /* styles des labels des champs de formulaire */
     display: block;
     font-weight: 500;
     color: #2c3e50;
@@ -142,7 +139,7 @@ input[type="text"],
 input[type="date"],
 input[type="number"],
 textarea,
-select {
+select { /* styles des champs de formulaire (texte, date, nombre, zone de texte, sélection) */
     width: 100%;
     border: 1px solid #ccd1d9;
     border-radius: 5px;
@@ -156,18 +153,18 @@ input[type="text"]:focus,
 input[type="date"]:focus,
 input[type="number"]:focus,
 textarea:focus,
-select:focus { /* quand on clique dans le champ */
+select:focus { /* quand on clique dans le champ (texte, date, nombre, zone de texte, sélection) */
     outline: none; /* retire le contour par défaut */
     border-color: #FFD500;
-    box-shadow: 0 0 0 2px rgba(255, 213, 0, 0.15); /* halo jaune léger */
+    box-shadow: 0 0 0 2px rgba(255, 213, 0, 0.15); /* ombre jaune légère */
 }
 
-textarea {
+textarea { /* styles des zones de texte */
     resize: vertical; /* redimensionnable en hauteur uniquement */
     min-height: 70px;
 }
 
-input[type="submit"] {
+input[type="submit"] { /* styles des boutons submit */
     display: inline-block;
     background-color: #FFD500;
     color: #333;
@@ -175,10 +172,10 @@ input[type="submit"] {
     border-radius: 5px;
     font-size: 14px;
     cursor: pointer; /* curseur main au survol */
-    font-family: inherit;
+    font-family: inherit; 
 }
 
-input[type="submit"]:hover {
+input[type="submit"]:hover { /* au survol du bouton submit */
     background-color: #E6BF00;
 }
 
