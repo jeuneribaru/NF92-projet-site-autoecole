@@ -1,0 +1,64 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        <link rel="stylesheet" href="../html/style.css">
+    </head>
+    <body>
+        <?php
+            date_default_timezone_set('Europe/Paris');
+            $date = date("Y-m-d");
+            include "connexion.php";
+
+            if (isset($_POST['idseance']) && $_POST['idseance'] != '') { //verif que les champs sont définis et pas vides
+                $idseance = $_POST['idseance'];
+            } else {
+                echo "<p class='error'>Erreur : la séance est obligatoire</p>";
+                mysqli_close($connect);
+                exit;
+            }
+
+            $query = "select * from inscription where idseance = $idseance"; // Sélectionne les élèves inscrits à la séance
+            echo "<p class='debug'>Debug : $query</p>";
+            $result = mysqli_query($connect, $query);
+
+            if (!$result) {
+                echo "<p class='error'>Erreur " . mysqli_error($connect) . "</p>";
+                mysqli_close($connect);
+                exit;
+            }
+
+            // $row[0] : idseance, $row[1] : ideleve, $row[2] : note
+            while ($row = mysqli_fetch_array($result, MYSQLI_NUM)) { //tant qu'il y a des élèves inscrits à la séance, on les note
+                $ideleve = $row[1];
+
+                if (isset($_POST[$ideleve]) && $_POST[$ideleve] != '') { //verif que les champs sont définis et pas vides
+                    $note = $_POST[$ideleve];
+                    if (!is_numeric($note) || $note < 0 || $note > 40) { //verif que la note est un nombre compris entre 0 et 40 (avec !isnumeric)
+                        echo "<p class='error'>Erreur : le nombre de fautes doit être compris entre 0 et 40</p>";
+                        mysqli_close($connect);
+                        exit;
+                    }
+                } else { //si le champ reste vide on met la note à -1 (non noté)
+                    $note = -1;
+                }
+
+                echo "<p class='debug'>Debug : Note de l'élève $ideleve : $note</p>";
+
+                $query2 = "update inscription set note = $note where inscription.idseance = $idseance and inscription.ideleve = $ideleve"; //met a jour la note de l'élève dans la BDD
+                echo "<p class='debug'>Debug : $query2</p>";
+                $result2 = mysqli_query($connect, $query2);
+
+                if (!$result2) {
+                    echo "<p class='error'>Erreur " . mysqli_error($connect) . "</p>";
+                    mysqli_close($connect);
+                    exit;
+                }
+            }
+
+            echo "<center><h1>Les notes ont été enregistrées</h1></center>";
+
+            mysqli_close($connect);
+        ?>
+    </body>
+</html>
+

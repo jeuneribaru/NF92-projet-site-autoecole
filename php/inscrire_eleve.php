@@ -1,0 +1,94 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        <link rel="stylesheet" href="../html/style.css">
+    </head>
+    <body>
+        <?php
+            date_default_timezone_set('Europe/Paris');
+            $date = date("Y-m-d");
+            include "connexion.php";
+
+            if (isset($_POST['idseance']) && $_POST['idseance'] != '') {  //verif que les champs sont définis et pas vides
+                $idseance = $_POST['idseance'];
+            } else {
+                echo "<p class='error'>Erreur : la séance est obligatoire</p>";
+                mysqli_close($connect);
+                exit;
+            }
+
+            if (isset($_POST['ideleve']) && $_POST['ideleve'] != '') { //verif que les champs sont définis et pas vides
+                $ideleve = $_POST['ideleve'];
+            } else {
+                echo "<p class='error'>Erreur : l'élève est obligatoire</p>";
+                mysqli_close($connect);
+                exit;
+            }
+
+            $query_v = "select * from inscription where idseance = $idseance and ideleve = $ideleve"; //recherche dans la BDD (table inscription) si l'élève est déjà inscrit à la séance
+            echo "<p class='debug'>debug : $query_v</p>";
+            $result_v = mysqli_query($connect, $query_v);
+            if (!$result_v) {
+                echo "<p class='error'>Erreur " . mysqli_error($connect) . "</p>";
+                mysqli_close($connect);
+                exit;
+            }
+
+            $query_v2 = "select * from seances where idseance = $idseance"; //recherche dans la BDD (table seances) de la séance choisie
+            echo "<p class='debug'>Debug : $query_v2</p>";
+            $result_v2 = mysqli_query($connect, $query_v2);
+            if (!$result_v2) {
+                echo "<p class='error'>Erreur " . mysqli_error($connect) . "</p>";
+                mysqli_close($connect);
+                exit;
+            }
+            // $row_v2[0] : idseance, $row_v2[1] : DateSeance, $row_v2[2] : EffMax, $row_v2[3] : IdTheme
+            $row_v2 = mysqli_fetch_array($result_v2, MYSQLI_NUM);
+            if (!$row_v2) { 
+                echo "<p class='error'>Erreur : la séance n'existe pas.</p>";
+                mysqli_close($connect);
+                exit;
+            }
+
+            $date_seance = $row_v2[1];
+            if ($date_seance < $date) { //verif que la séance n'est pas dans le passé
+                echo "<p class='error'>Erreur : on ne peut pas inscrire un élève à une séance passée</p>";
+                mysqli_close($connect);
+                exit;
+            }
+
+            $effectif_max = $row_v2[2];
+
+            $query_v3 = "select * from inscription where idseance = $idseance"; //recherche dans la BDD (table inscription) des insscrits a la seance pour vérifier si la séance est complète
+            echo "<p class='debug'>Debug : $query_v3</p>";
+            $result_v3 = mysqli_query($connect, $query_v3);
+            if (!$result_v3) {
+                echo "<p class='error'>Erreur " . mysqli_error($connect) . "</p>";
+                mysqli_close($connect);
+                exit;
+            }
+            $inscrits = mysqli_num_rows($result_v3); //nombre d'inscrits à la séance
+
+            $n = mysqli_num_rows($result_v); //nombre d'inscriptions de l'élève à la séance (0 ou 1)
+
+            if ($n == 0 && $inscrits < $effectif_max) { //si l'élève n'est pas déjà inscrit à la séance et que la séance n'est pas complète, on peut inscrire l'élève
+                echo "<p class='debug'>Debug : on peut inscrire l'élève</p>";
+                $query = "insert into inscription (idseance, ideleve, note) values ($idseance, $ideleve, -1)";
+                echo "<p class='debug'>Debug : $query</p>";
+                $result = mysqli_query($connect, $query);
+                if (!$result) { 
+                    echo "<p class='error'>Erreur " . mysqli_error($connect) . "</p>";
+                } else {
+                    echo "<center><h1>L'élève a bien été inscrit à la séance</h1></center>";
+                }
+            } else if ($n > 0) { //si l'élève est déjà inscrit à la séance, on affiche un message d'erreur
+                echo "<p class='error'>Erreur : l'élève est déjà inscrit à cette séance</p>";
+            } else if ($inscrits >= $effectif_max) { //si la séance est complète, on affiche un message d'erreur
+                echo "<p class='error'>Erreur : la séance est complète</p>";
+            }
+
+            mysqli_close($connect);
+        ?>
+    </body>
+</html>
+

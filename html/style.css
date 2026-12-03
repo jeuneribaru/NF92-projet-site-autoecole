@@ -1,0 +1,185 @@
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 15px;
+    color: #333;
+    background-color: #fdfdfd;
+    line-height: 23px; /* espacement entre lignes */
+}
+
+h1 {
+    color: #2c3e50;
+    font-size: 23px;
+    font-weight: 600; /* semi-gras */
+}
+
+h2 {
+    color: #34495e;
+    font-size: 17px;
+    font-weight: 500;
+}
+
+a {
+    color: #FFD500;
+    text-decoration: none; /* retire le soulignement */
+}
+
+a:hover { /* au survol */
+    text-decoration: underline;
+    color: #E6BF00;
+}
+
+/* styles des debug et des messages d'erreur (classes css) */
+
+.error {
+    display: block;
+    color: red;
+    border: 1px solid red;
+    padding: 5px;
+}
+
+.debug {
+    color: #aaa;
+    font-size: 12px;
+}
+
+/* menu */
+
+.menuBody {
+    background-color: #f4f6f8;
+}
+
+.menuTitle {
+    text-align: center;
+    font-size: 20px;
+    color: #2c3e50;
+    border-bottom: 2px solid #d5dce4; /* trait de séparation */
+}
+
+.menuSubtitle {
+    font-size: 13px;
+    font-weight: 600;
+    color: #666;
+    text-transform: uppercase;
+    border-bottom: 1px solid #d5dce4; /* trait de séparation */
+}
+
+.menuHome {
+    text-align: center;
+}
+
+.menuHome a {
+    display: block; /* prend toute la largeur */
+    border-radius: 6px; /* coins arrondis */
+    font-size: 14px;
+    color: #2c3e50;
+    background-color: #FFD500;
+}
+
+.menuHome a:hover {
+    background-color: #E6BF00;
+    text-decoration: none;
+}
+
+.menuBody ul {
+    list-style: none; /* retire les puces */
+}
+
+.menuBody li a {
+    display: block;
+    border-radius: 6px;
+    color: #2c3e50;
+    font-size: 14px;
+    transition: background-color 0.15s; /* animation douce au survol */
+}
+
+.menuBody li a:hover {
+    background-color: #dce3ea;
+    text-decoration: none;
+}
+
+/* accueil */
+
+.accueilBody {
+    text-align: center;
+}
+
+.accueilTitle {
+    font-size: 24px;
+}
+
+.accueilSubtitle {
+    color: #666;
+    font-size: 15px;
+}
+
+.accueilInfo {
+    text-align: left;
+    background-color: #f4f6f8;
+    border-left: 3px solid #FFD500; /* barre jaune sur le côté */
+    border-radius: 4px;
+    max-width: 500px;
+    color: #444;
+    font-size: 14px;
+}
+
+/* forms */
+
+form {
+    max-width: 420px;
+    background-color: #f9fafb;
+    border: 1px solid #e0e4e8;
+    border-radius: 8px;
+}
+
+label {
+    display: block;
+    font-weight: 500;
+    color: #2c3e50;
+    font-size: 14px;
+}
+
+input[type="text"],
+input[type="date"],
+input[type="number"],
+textarea,
+select {
+    width: 100%;
+    border: 1px solid #ccd1d9;
+    border-radius: 5px;
+    font-size: 14px;
+    font-family: inherit; /* reprend la police du body */
+    background-color: #fff;
+    box-sizing: border-box; /* padding inclus dans la largeur */
+}
+
+input[type="text"]:focus,
+input[type="date"]:focus,
+input[type="number"]:focus,
+textarea:focus,
+select:focus { /* quand on clique dans le champ */
+    outline: none; /* retire le contour par défaut */
+    border-color: #FFD500;
+    box-shadow: 0 0 0 2px rgba(255, 213, 0, 0.15); /* halo jaune léger */
+}
+
+textarea {
+    resize: vertical; /* redimensionnable en hauteur uniquement */
+    min-height: 70px;
+}
+
+input[type="submit"] {
+    display: inline-block;
+    background-color: #FFD500;
+    color: #333;
+    border: none;
+    border-radius: 5px;
+    font-size: 14px;
+    cursor: pointer; /* curseur main au survol */
+    font-family: inherit;
+}
+
+input[type="submit"]:hover {
+    background-color: #E6BF00;
+}
+
+
