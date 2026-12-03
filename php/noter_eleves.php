@@ -17,7 +17,8 @@
                 exit;
             }
 
-            $query = "select * from inscription where idseance = $idseance"; // Sélectionne les élèves inscrits à la séance
+            $query = "select * from inscription inner join eleves on eleves.ideleve = inscription.ideleve where idseance = $idseance"; // Sélectionne les élèves inscrits à la séance 
+            // INNER JOIN : relie chaque inscription (inscription.ideleve) à l'élève correspondant (eleves.ideleve) pour récupérer le nom et le prénom de l'élève en plus de son identifiant
             echo "<p class='debug'>Debug : $query</p>";
             $result = mysqli_query($connect, $query);
 
@@ -27,9 +28,11 @@
                 exit;
             }
 
-            // $row[0] : idseance, $row[1] : ideleve, $row[2] : note
+            // $row[0] : idseance, $row[1] : ideleve, $row[2] : note, $row[3] : ideleve, $row[4] : nom, $row[5] : prenom
             while ($row = mysqli_fetch_array($result, MYSQLI_NUM)) { //tant qu'il y a des élèves inscrits à la séance, on les note
                 $ideleve = $row[1];
+                $nom = $row[4];
+                $prenom = $row[5];
 
                 if (isset($_POST[$ideleve]) && $_POST[$ideleve] != '') { //verif que les champs sont définis et pas vides
                     $note = $_POST[$ideleve];
@@ -42,12 +45,6 @@
                     $note = -1;
                 }
 
-                if ($note == -1) {
-                    echo "<center><h1> L'élève $ideleve n'a pas été noté </h1></center>";
-                } else {
-                    echo "<center><h1> L'élève $ideleve a été noté avec $note fautes </h1></center>";
-                }
-
                 $query2 = "update inscription set note = $note where inscription.idseance = $idseance and inscription.ideleve = $ideleve"; //met a jour la note de l'élève dans la BDD
                 echo "<p class='debug'>Debug : $query2</p>";
                 $result2 = mysqli_query($connect, $query2);
@@ -56,6 +53,12 @@
                     echo "<p class='error'>Erreur " . mysqli_error($connect) . "</p>";
                     mysqli_close($connect);
                     exit;
+                }
+
+                if ($note == -1) {
+                    echo "<center><h2>L'élève $prenom $nom n'a pas été noté</h2></center>";
+                } else {
+                    echo "<center><h2>L'élève $prenom $nom a été noté avec $note fautes</h2></center>";
                 }
             }
 

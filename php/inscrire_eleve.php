@@ -25,6 +25,24 @@
                 exit;
             }
 
+            $query_e = "select * from eleves where ideleve = $ideleve"; //recherche dans la BDD (table eleves) de l'élève choisi, pour avoir plus d'infos sur lui (nom, prenom) pour l'afficher dans le message de confirmation d'inscription
+            echo "<p class='debug'>Debug : $query_e</p>";
+            $result_e = mysqli_query($connect, $query_e);
+            if (!$result_e) {
+                echo "<p class='error'>Erreur " . mysqli_error($connect) . "</p>";
+                mysqli_close($connect);
+                exit;
+            }
+            // $row_e[0] : ideleve, $row_e[1] : nom, $row_e[2] : prenom, $row_e[3] : dateNaiss, $row_e[4] : dateInscription
+            $row_e = mysqli_fetch_array($result_e, MYSQLI_NUM);
+            if (!$row_e) {
+                echo "<p class='error'>Erreur : l'élève n'existe pas.</p>";
+                mysqli_close($connect);
+                exit;
+            }
+            $nom = $row_e[1];
+            $prenom = $row_e[2];
+
             $query_v = "select * from inscription where idseance = $idseance and ideleve = $ideleve"; //recherche dans la BDD (table inscription) si l'élève est déjà inscrit à la séance
             echo "<p class='debug'>debug : $query_v</p>";
             $result_v = mysqli_query($connect, $query_v);
@@ -34,7 +52,8 @@
                 exit;
             }
 
-            $query_v2 = "select * from seances where idseance = $idseance"; //recherche dans la BDD (table seances) de la séance choisie
+            $query_v2 = "select * from seances inner join themes on seances.IdTheme = themes.idtheme where idseance = $idseance"; //recherche dans la BDD (table seances) de la séance choisie avec le nom de son thème (comme ca on peut garder le nom du theme pour l'afficher dans le message de confirmation d'inscription)
+            // INNER JOIN : relie la séance choisie (seances.IdTheme) à son thème (themes.idtheme) pour récupérer le nom du thème en plus des infos de la séance
             echo "<p class='debug'>Debug : $query_v2</p>";
             $result_v2 = mysqli_query($connect, $query_v2);
             if (!$result_v2) {
@@ -42,7 +61,7 @@
                 mysqli_close($connect);
                 exit;
             }
-            // $row_v2[0] : idseance, $row_v2[1] : DateSeance, $row_v2[2] : EffMax, $row_v2[3] : IdTheme
+            // $row_v2[0] : idseance, $row_v2[1] : DateSeance, $row_v2[2] : EffMax, $row_v2[3] : IdTheme, $row_v2[4] : idtheme, $row_v2[5] : nom
             $row_v2 = mysqli_fetch_array($result_v2, MYSQLI_NUM);
             if (!$row_v2) { 
                 echo "<p class='error'>Erreur : la séance n'existe pas.</p>";
@@ -51,6 +70,7 @@
             }
 
             $date_seance = $row_v2[1];
+            $nom_theme = $row_v2[5];
             if ($date_seance < $date) { //verif que la séance n'est pas dans le passé
                 echo "<p class='error'>Erreur : on ne peut pas inscrire un élève à une séance passée</p>";
                 mysqli_close($connect);

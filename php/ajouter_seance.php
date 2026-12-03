@@ -49,6 +49,25 @@
                 exit;
             }
 
+            $query_t = "select * from themes where idtheme = $idtheme"; //recherche du thème choisi dans la BDD pour récupérer son nom (pour l'afficher dans le message de confirmation d'ajout de séance)
+            echo "<p class='debug'>Debug : $query_t</p>";
+            $result_t = mysqli_query($connect, $query_t);
+
+            if (!$result_t) {
+                echo "<p class='error'>Erreur " . mysqli_error($connect) . "</p>";
+                mysqli_close($connect);
+                exit;
+            }
+
+            // $row_t[0] : idtheme, $row_t[1] : nom, $row_t[2] : supprime, $row_t[3] : descriptif
+            $row_t = mysqli_fetch_array($result_t, MYSQLI_NUM);
+            if (!$row_t) {
+                echo "<p class='error'>Erreur : le thème n'existe pas</p>";
+                mysqli_close($connect);
+                exit;
+            }
+            $nom_theme = $row_t[1];
+
             $query_v = "select * from seances where DateSeance = '$dateseance' and IdTheme = $idtheme"; //recherche des seances qui ont le même thème et la même date
             echo "<p class='debug'>debug : $query_v</p>";
             $result_v = mysqli_query($connect, $query_v);
@@ -72,8 +91,8 @@
                 }
 
                 echo "<center>";
-                echo "<h1>La séance a bien été enregistrée</h1>";
-                echo "<h2>Date : $dateseance — Effectif maximum : $effmax</h2>"; //affichage des informations de la séance
+                echo "<h1>La séance du $dateseance sur le thème $nom_theme a bien été enregistrée</h1>";
+                echo "<h2>Effectif maximum : $effmax</h2>";
                 echo "<a class='bouton' href='ajout_seance.php'>Enregistrer une nouvelle séance</a>";
                 echo "</center>";
             } else {

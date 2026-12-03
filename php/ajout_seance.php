@@ -20,7 +20,7 @@
                 exit;
             }
 
-            echo "<center><h1>Formulaire d'ajoutbt d'une séance</h1></center>";
+            echo "<center><h1>Formulaire d'ajout d'une séance</h1></center>";
 
             $n = mysqli_num_rows($result); //nombre de thèmes
             if ($n == 0) { //si il n'y a pas de thèmes dans la BDD

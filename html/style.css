@@ -165,30 +165,31 @@ textarea { /* styles des zones de texte */
 }
 
 input[type="submit"] { /* styles des boutons submit */
-    display: inline-block;
+    display: inline-block; /* pour que le bouton prenne la largeur du texte */  
     background-color: #FFD500;
     color: #333;
     border: none;
     border-radius: 5px;
     font-size: 14px;
     cursor: pointer; /* curseur main au survol */
-    font-family: inherit; 
 }
 
 input[type="submit"]:hover { /* au survol du bouton submit */
     background-color: #E6BF00;
 }
 
-.bouton {
-    display: inline-block;
+.bouton { /* styles des boutons (liens), le meme que les boutons submit */
+    display: inline-block; /* pour que le bouton prenne la largeur du texte */
     background-color: #FFD500;
     color: #333;
+    border: none;
     border-radius: 5px;
     font-size: 14px;
-    padding: 8px 14px;
+    cursor: pointer; /* curseur main au survol */
+    
 }
 
-.bouton:hover {
+.bouton:hover { /* au survol du bouton (liens), comme pour les boutons submit */
     background-color: #E6BF00;
     text-decoration: none;
 }
