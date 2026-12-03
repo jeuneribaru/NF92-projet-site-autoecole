@@ -12,7 +12,7 @@
 
             $query = "select * from themes where supprime = 0"; //sélection de tous les thèmes pas supprimés dans la BDD 
             $result = mysqli_query($connect, $query);
-            echo "<p class='debug'>Debug : $query"; 
+            echo "<p class='debug'>Debug : $query </p>"; 
 
             if (!$result) {
                 echo "<p class='error'>Erreur " . mysqli_error($connect) . "</p>";

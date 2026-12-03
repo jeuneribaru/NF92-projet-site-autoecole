@@ -80,7 +80,7 @@
                 echo "<p class='error'>Il existe déjà dans la base un élève qui a le même nom $nom et prénom $prenom. Confirmez vous la saisie ?</p>";
                 echo "<input type='radio' name='ok' value='non' checked> NON"; // par défaut, on coche NON pour éviter les erreurs de saisie
                 echo "<input type='radio' name='ok' value='oui'> OUI";
- 
+                echo "<br>";
                 echo "<INPUT type='submit' value='Confirmer'>";
                 echo "</FORM>";
                 echo "</center>";
