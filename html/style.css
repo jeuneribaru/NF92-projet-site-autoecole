@@ -179,4 +179,17 @@ input[type="submit"]:hover { /* au survol du bouton submit */
     background-color: #E6BF00;
 }
 
+.bouton {
+    display: inline-block;
+    background-color: #FFD500;
+    color: #333;
+    border-radius: 5px;
+    font-size: 14px;
+    padding: 8px 14px;
+}
+
+.bouton:hover {
+    background-color: #E6BF00;
+    text-decoration: none;
+}
 

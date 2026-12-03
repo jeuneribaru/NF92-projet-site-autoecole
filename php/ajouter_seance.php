@@ -71,9 +71,14 @@
                     exit;
                 }
 
-                echo "<center><h1>La séance a bien été enregistrée</h1></center>";
+                echo "<center>";
+                echo "<h1>La séance a bien été enregistrée</h1>";
+                echo "<h2>Date : $dateseance — Effectif maximum : $effmax</h2>"; //affichage des informations de la séance
+                echo "<a class='bouton' href='ajout_seance.php'>Enregistrer une nouvelle séance</a>";
+                echo "</center>";
             } else {
                 echo "<p class='error'>On ne peut pas creer deux séances sur le même theme le meme jour</p>"; //message d'erreur si il y a déjà une séance avec le même thème et la même date
+                echo "<center><a class='bouton' href='ajout_seance.php'>Retour au formulaire d'ajout</a></center>";
             }
 
             mysqli_close($connect);

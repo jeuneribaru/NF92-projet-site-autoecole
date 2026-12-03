@@ -4,14 +4,13 @@
         <link rel="stylesheet" href="../html/style.css">
     </head>
     <body>
-        <center><h1>Formulaire ajout séance</h1></center>
         <?php
             date_default_timezone_set('Europe/Paris');
             $date = date("Y-m-d");
 
             include "connexion.php";
 
-            $query = "SELECT * FROM themes where supprime = 0"; //sélection de tous les thèmes pas supprimés dans la BDD 
+            $query = "select * from themes where supprime = 0"; //sélection de tous les thèmes pas supprimés dans la BDD 
             $result = mysqli_query($connect, $query);
             echo "<p class='debug'>Debug : $query"; 
 
@@ -20,6 +19,8 @@
                 mysqli_close($connect);
                 exit;
             }
+
+            echo "<center><h1>Formulaire d'ajoutbt d'une séance</h1></center>";
 
             $n = mysqli_num_rows($result); //nombre de thèmes
             if ($n == 0) { //si il n'y a pas de thèmes dans la BDD

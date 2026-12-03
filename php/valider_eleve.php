@@ -38,9 +38,16 @@
                     exit;
                 }
 
-                echo "<center><h1>L'élève a bien été enregistré</h1></center>";
+                echo "<center>";
+                echo "<h1>L'élève a bien été enregistré</h1>";
+                echo "<h2>$prenom $nom (né(e) le $dateNaiss)</h2>"; // affichage des informations de l'élève
+                echo "<a class='bouton' href='../html/ajout_eleve.html'>Enregistrer un nouvel élève</a>";
+                echo "</center>";
             } else {
-                echo "<center><h1>Enregistrement de l'élève annulé</h1></center>"; // si l'utilisateur n'a pas confirmé la saisie
+                echo "<center>";
+                echo "<h1>Enregistrement de l'élève annulé</h1>"; // si l'utilisateur n'a pas confirmé la saisie
+                echo "<a class='bouton' href='../html/ajout_eleve.html'>Retour au formulaire d'ajout</a>";
+                echo "</center>";
             }
 
             mysqli_close($connect);

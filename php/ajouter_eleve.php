@@ -64,8 +64,13 @@
                     exit;
                 }
 
-                echo "<center><h1>L'élève a bien été enregistré</h1></center>";
-            } else { //sinon, si il y a des homonymes, on lance le form de choix parmi les homonymes
+                echo "<center>";
+                echo "<h1>L'élève a bien été enregistré</h1>";
+                echo "<h2>$prenom $nom (né(e) le $dateNaiss)</h2>"; // affichage des informations de l'élève
+                echo "<a class='bouton' href='../html/ajout_eleve.html'>Enregistrer un nouvel élève</a>";
+                echo "</center>";
+            } else { //sinon si il y a des homonymes, on lance le form de choix parmi les homonymes (valider_eleve.php) pour confirmer la saisie ou non
+
                 echo "<center>";
                 echo "<FORM METHOD='POST' ACTION='valider_eleve.php'><BR>";
                 echo "<input type='hidden' name='nom' value='$nom'><BR>";
@@ -73,9 +78,9 @@
                 echo "<input type='hidden' name='date' value='$dateNaiss'><BR>";
 
                 echo "<p class='error'>Il existe déjà dans la base un élève qui a le même nom $nom et prénom $prenom. Confirmez vous la saisie ?</p>";
-                echo "<input type='radio' name='ok' value='non' checked> NON";
+                echo "<input type='radio' name='ok' value='non' checked> NON"; // par défaut, on coche NON pour éviter les erreurs de saisie
                 echo "<input type='radio' name='ok' value='oui'> OUI";
-
+ 
                 echo "<INPUT type='submit' value='Confirmer'>";
                 echo "</FORM>";
                 echo "</center>";

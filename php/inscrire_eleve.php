@@ -76,15 +76,24 @@
                 $query = "insert into inscription (idseance, ideleve, note) values ($idseance, $ideleve, -1)";
                 echo "<p class='debug'>Debug : $query</p>";
                 $result = mysqli_query($connect, $query);
-                if (!$result) { 
+                if (!$result) {
                     echo "<p class='error'>Erreur " . mysqli_error($connect) . "</p>";
+                    mysqli_close($connect);
+                    exit;
+
                 } else {
-                    echo "<center><h1>L'élève a bien été inscrit à la séance</h1></center>";
+                    echo "<center>";
+                    echo "<h1>L'élève $prenom $nom a bien été inscrit à la séance du $date_seance sur le thème $nom_theme</h1>"; //affichage des informations de l'inscription
+                    echo "<p>Il reste " . ($effectif_max - $inscrits - 1) . " places disponibles pour cette séance.</p>";
+                    echo "<a class='bouton' href='inscription_eleve.php'>Inscrire un autre élève</a>"; 
+                    echo "</center>";
                 }
             } else if ($n > 0) { //si l'élève est déjà inscrit à la séance, on affiche un message d'erreur
                 echo "<p class='error'>Erreur : l'élève est déjà inscrit à cette séance</p>";
+                echo "<center><a class='bouton' href='inscription_eleve.php'>Retour au formulaire d'inscription</a></center>";
             } else if ($inscrits >= $effectif_max) { //si la séance est complète, on affiche un message d'erreur
                 echo "<p class='error'>Erreur : la séance est complète</p>";
+                echo "<center><a class='bouton' href='inscription_eleve.php'>Retour au formulaire d'inscription</a></center>";
             }
 
             mysqli_close($connect);

@@ -42,7 +42,11 @@
                     $note = -1;
                 }
 
-                echo "<p class='debug'>Debug : Note de l'élève $ideleve : $note</p>";
+                if ($note == -1) {
+                    echo "<center><h1> L'élève $ideleve n'a pas été noté </h1></center>";
+                } else {
+                    echo "<center><h1> L'élève $ideleve a été noté avec $note fautes </h1></center>";
+                }
 
                 $query2 = "update inscription set note = $note where inscription.idseance = $idseance and inscription.ideleve = $ideleve"; //met a jour la note de l'élève dans la BDD
                 echo "<p class='debug'>Debug : $query2</p>";
@@ -55,7 +59,11 @@
                 }
             }
 
-            echo "<center><h1>Les notes ont été enregistrées</h1></center>";
+            echo "<br>";
+            echo "<center>";
+            echo "<h1>Les notes ont été enregistrées</h1>";
+            echo "<a class='bouton' href='validation_seance.php'>Noter une autre séance</a>";
+            echo "</center>";
 
             mysqli_close($connect);
         ?>

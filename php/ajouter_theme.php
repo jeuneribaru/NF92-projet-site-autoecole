@@ -49,8 +49,14 @@
                     exit;
                 }
 
-                echo "<center><h1>Le thème a bien été enregistré</h1></center>";
+                echo "<center>";
+                echo "<h1>Le thème a bien été enregistré</h1>";
+                echo "<h2>$nom</h2>"; //affichage des informations du thème
+                echo "<p>$desc</p>";
+                echo "<a class='bouton' href='../html/ajout_theme.html'>Enregistrer un nouveau thème</a>";
+                echo "</center>";
             } else {  //si il y a des homonymes
+            
                 // $row[0] : idtheme, $row[1] : nom, $row[2] : supprime, $row[3] : descriptif
                 $row = mysqli_fetch_array($result_v, MYSQLI_NUM);
                 if ($row[2] == 1) { //si supprime est égal à 1
@@ -64,9 +70,15 @@
                         exit;
                     }
 
-                    echo "<center><h1>Le thème a bien été réactivé</h1></center>";
+                    echo "<center>";
+                    echo "<h1>Le thème a bien été réactivé</h1>";
+                    echo "<h2>$nom</h2>"; //affichage des informations du thème
+                    echo "<p>$desc</p>";
+                    echo "<a class='bouton' href='../html/ajout_theme.html'>Enregistrer un nouveau thème</a>";
+                    echo "</center>";
                 } else {
                     echo "<p class='error'>Erreur : un thème portant ce nom existe déjà</p>"; // Message qui apparait si un thème homonyme existe déja et qu'il n'est pas supprimé
+                    echo "<center><a class='bouton' href='../html/ajout_theme.html'>Retour au formulaire d'ajout</a></center>";
                 }
             }
 
