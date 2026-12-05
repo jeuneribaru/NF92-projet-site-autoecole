@@ -71,7 +71,7 @@
 
             $date_seance = $row_v2[1];
             $nom_theme = $row_v2[5];
-            if ($date_seance < $date) { //verif que la séance n'est pas dans le passé
+            if ($date_seance < $date) { //verif que la séance n'est pas dans le passé (double check)
                 echo "<p class='error'>Erreur : on ne peut pas inscrire un élève à une séance passée</p>";
                 mysqli_close($connect);
                 exit;
