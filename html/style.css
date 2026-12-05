@@ -24,8 +24,8 @@ a { /* styles des liens */
 }
 
 a:hover { /* au survol des liens */
-    text-decoration: underline;
-    color: #2c3e50;
+    text-decoration: underline; /* ajoute le soulignement au survol */
+    color: #2c3e50; /* couleur du lien au survol (de base c'est bleu) */
 }
 
 /* styles des debug et des messages d'erreur (classes css) */
@@ -34,7 +34,7 @@ a:hover { /* au survol des liens */
     display: block;
     color: red;
     border: 1px solid red;
-    padding: 5px;
+    padding: 5px; /* espace entre le texte et la bordure */
 }
 
 .debug { /* styles des messages de debug */
@@ -63,7 +63,7 @@ a:hover { /* au survol des liens */
     text-align: center;
 }
 
-.menuHome a { /* styles du bouton d'accueil */
+.menuHome a { /* styles du bouton d'accueil (qui est un lien) */
     display: block; /* prend toute la largeur */
     border-radius: 6px; /* coins arrondis */
     font-size: 14px;
@@ -97,10 +97,6 @@ li a:hover {
 
 /* accueil */
 
-.accueilBody { /* styles du corps de la page d'accueil, on veut juste centrer le contenu */
-    text-align: center;
-}
-
 .accueilTitle { /* styles du titre de la page d'accueil */
     font-size: 24px;
 }
@@ -108,16 +104,6 @@ li a:hover {
 .accueilSubtitle {  /* styles du sous-titre de la page d'accueil */
     color: #666;
     font-size: 15px;
-}
-
-.accueilInfo { /* styles des messages d'information de la page d'accueil, ça va s'appliquer sur le quoteblock */
-    text-align: left;
-    background-color: #f4f6f8;
-    border-left: 3px solid #FFD500; /* barre jaune sur le côté */
-    border-radius: 4px;
-    max-width: 500px;
-    color: #444;
-    font-size: 14px;
 }
 
 /* forms */
@@ -145,8 +131,7 @@ select { /* styles des champs de formulaire (texte, date, nombre, zone de texte,
     border-radius: 5px;
     font-size: 14px;
     font-family: inherit; /* reprend la police du body */
-    background-color: #fff;
-    box-sizing: border-box; /* padding inclus dans la largeur */
+    background-color: #fff; /* couleur de fond (blanc cassé)*/
 }
 
 input[type="text"]:focus,
@@ -156,7 +141,7 @@ textarea:focus,
 select:focus { /* quand on clique dans le champ (texte, date, nombre, zone de texte, sélection) */
     outline: none; /* retire le contour par défaut */
     border-color: #FFD500;
-    box-shadow: 0 0 0 2px rgba(255, 213, 0, 0.15); /* ombre jaune légère */
+    box-shadow: 0 0 0 2px rgba(255, 213, 0, 0.15); /* ombre jaune */
 }
 
 textarea { /* styles des zones de texte */
