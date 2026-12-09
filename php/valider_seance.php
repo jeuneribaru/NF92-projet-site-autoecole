@@ -40,7 +40,7 @@
             echo "<FORM METHOD='POST' ACTION='noter_eleves.php'>";
 
             // $row[0] : idseance, $row[1] : ideleve, $row[2] : note, $row[3] : ideleve, $row[4] : nom, $row[5] : prenom
-            while ($row = mysqli_fetch_array($result, MYSQLI_NUM)) {
+            while ($row = mysqli_fetch_array($result, MYSQLI_NUM)) { // pour chaque élève de la séance
                 if ($row[2] == -1) { //si la note est -1, c'est que l'élève n'a pas encore été noté
                     $note = '';
                 } else {
