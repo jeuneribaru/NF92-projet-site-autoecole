@@ -68,7 +68,7 @@
             }
             $nom_theme = $row_t[1];
 
-            $query_v = "select * from seances where DateSeance = $dateseance and IdTheme = $idtheme"; //recherche des seances qui ont le même thème et la même date
+            $query_v = "select * from seances where DateSeance = '$dateseance' and IdTheme = $idtheme"; //recherche des seances qui ont le même thème et la même date
             echo "<p class='debug'>debug : $query_v</p>";
             $result_v = mysqli_query($connect, $query_v);
 
@@ -80,7 +80,7 @@
 
             $n = mysqli_num_rows($result_v); //nombre de séances avec le même thème et la même date
             if ($n == 0) { //si il n'y a pas de séances avec le même thème et la même date, on ajoute normalement
-                $query = "insert into seances values (NULL, $dateseance, $effmax, $idtheme)";
+                $query = "insert into seances values (NULL, '$dateseance', $effmax, $idtheme)";
                 echo "<p class='debug'>Debug : $query</p>";
                 $result = mysqli_query($connect, $query);
 
