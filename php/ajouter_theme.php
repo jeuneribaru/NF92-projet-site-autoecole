@@ -27,7 +27,7 @@
                 exit;
             }
 
-            $query_v = "select * from themes where nom = '$nom'";  //recherche dans la BDD de thèmes qui ont le même nom
+            $query_v = "select * from themes where nom = $nom";  //recherche dans la BDD de thèmes qui ont le même nom
             echo "<p class='debug'>Debug : $query_v</p>";
             $result_v = mysqli_query($connect, $query_v);
 
@@ -39,7 +39,7 @@
 
             $n = mysqli_num_rows($result_v);  //nombre de thèmes homonymes
             if ($n == 0) {  //si il n'y a pas d'homonymesn on ajoute normalement
-                $query = "insert into themes values (NULL, '$nom', 0, '$desc')";
+                $query = "insert into themes values (NULL, $nom, 0, $desc)";
                 echo "<p class='debug'>Debug : $query</p>";
                 $result = mysqli_query($connect, $query);
 
@@ -60,7 +60,7 @@
                 // $row[0] : idtheme, $row[1] : nom, $row[2] : supprime, $row[3] : descriptif
                 $row = mysqli_fetch_array($result_v, MYSQLI_NUM);
                 if ($row[2] == 1) { //si supprime est égal à 1
-                    $query_u = "update themes set supprime = 0, descriptif = '$desc' where idtheme = $row[0]"; // On fait réapparaitre le thème (on le désupprime)
+                    $query_u = "update themes set supprime = 0, descriptif = $desc where idtheme = $row[0]"; // On fait réapparaitre le thème (on le désupprime)
                     echo "<p class='debug'>Debug : $query_u</p>";
                     $result_u = mysqli_query($connect, $query_u);
 
