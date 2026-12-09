@@ -59,11 +59,8 @@ a:hover { /* au survol des liens */
     border-bottom: 1px solid #d5dce4; /* trait de séparation */
 }
 
-.menuHome { /* styles du menu d'accueil, on centre le texte du bouton */
-    text-align: center;
-}
-
 .menuHome a { /* styles du bouton d'accueil (qui est un lien) */
+    text-align: center;
     display: block; /* prend toute la largeur */
     border-radius: 6px; /* coins arrondis */
     font-size: 14px;
